@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #eff4fe;
+  --color-primary-100: #e2ebfb;
+  --color-primary-200: #cddcf8;
+  --color-primary-300: #adc5f2;
+  --color-primary-400: #88a7eb;
+  --color-primary-500: #6983e2;
+  --color-primary-600: #4369c3; /* Target Primary */
+  --color-primary-700: #3b54af;
+  --color-primary-800: #334690;
+  --color-primary-900: #2d3e72;
+  --color-primary-950: #1f2746;
+
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-fg);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  :root {
+    --bg-gradient-from: #f8fafc;
+    --bg-gradient-to: #e2e8f0;
+    --bg: #F0F4F8;
+    --fg: #1A202C;
+    --card: rgba(255, 255, 255, 0.8);
+    --card-hover: rgba(255, 255, 255, 0.95);
+    --card-fg: #1A202C;
+    --border: rgba(255, 255, 255, 0.5);
+    --text-muted: #64748B;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+  }
+  
+  .dark {
+    --bg-gradient-from: #0f172a;
+    --bg-gradient-to: #020617;
+    --bg: #0f172a;
+    --fg: #f8fafc;
+    --card: rgba(30, 41, 59, 0.7);
+    --card-hover: rgba(30, 41, 59, 0.9);
+    --card-fg: #f8fafc;
+    --border: rgba(255, 255, 255, 0.1);
+    --text-muted: #94A3B8;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+  }
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-from) 0%, var(--bg-gradient-to) 100%);
+  background-attachment: fixed;
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px var(--shadow-color);
+}
+.glass-panel-hover:hover {
+  background: var(--card-hover);
+  box-shadow: 0 12px 40px var(--shadow-color);
+}

@@ -1,0 +1,2652 @@
+<!-- =======================================================
+      * SPMB
+      * Sistem Penerimaan Murid Baru.
+      *
+      * @author			Vian Taum <viantaum17@gmail.com>
+      * @website		www.datagoe.com
+      * @copyright		(c) 2026 - Datagoe Software
+ ======================================================== -->
+
+<!doctype html>
+<html lang="in">
+
+<head>
+
+    <meta name="description" content="Sistem Penerimaan Murid Baru  &lt;br&gt;Dinas Pendidikan Provinsi Sulawesi Tengah">
+
+    <link rel="shortcut icon" type="image/x-icon" href="https://spmb.sultengprov.go.id/public/img/konfigurasi/icon/1777193251_747ce0635ea9f5c0a01d.png">
+    <title>Sistem Penerimaan Murid Baru</title>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="Sistem Penerimaan Murid Baru" name="author">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta content="index,follow" name="googlebot">
+    <meta name="robots" content="index,follow">
+    <meta content="In-Id" http-equiv="content-language">
+    <meta content="id" name="language">
+    <meta content="id" name="geo.country">
+    <meta content="Indonesia" name="geo.placename">
+    <link rel="canonical" href="https://spmb.sultengprov.go.id/" />
+
+    <!-- facebook META -->
+    <meta property="fb:pages" content="140586622674265" />
+    <meta property="fb:app_id" content="140586622674265" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://spmb.sultengprov.go.id/">
+    <meta property="og:title" content="Sistem Penerimaan Murid Baru">
+    <meta property="og:image" content="https://spmb.sultengprov.go.id/public/img/konfigurasi/icon/1777193251_747ce0635ea9f5c0a01d.png">
+    <meta property="og:site_name" content="https://spmb.sultengprov.go.id/">
+    <meta property="og:description" content="Sistem Penerimaan Murid Baru  &lt;br&gt;Dinas Pendidikan Provinsi Sulawesi Tengah">
+    <meta property="article:author" content="https://www.facebook.com/datagoesoftware/" />
+    <meta property="article:publisher" content="https://www.facebook.com/datagoesoftware/" />
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="315">
+
+    <!-- twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@datagoe_wkc" />
+    <meta name="twitter:creator" content="@datagoe_wkc">
+    <meta name="twitter:title" content="Sistem Penerimaan Murid Baru" />
+    <meta name="twitter:description" content="Sistem Penerimaan Murid Baru  &lt;br&gt;Dinas Pendidikan Provinsi Sulawesi Tengah" />
+    <meta name="twitter:image:src" content="https://spmb.sultengprov.go.id/public/img/konfigurasi/icon/1777193251_747ce0635ea9f5c0a01d.png" />
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+    <link href="https://spmb.sultengprov.go.id/public/template/backend/morvin/assets/libs/toastr/toastr.css" rel="stylesheet" type="text/css" />
+    <script src="https://spmb.sultengprov.go.id/public/template/backend/morvin/assets/js/jquery-3.7.1.min.js"></script>
+    <script src="https://spmb.sultengprov.go.id/public/template/backend/morvin/assets/js/sweetalert2.js"></script>
+    <script src="https://spmb.sultengprov.go.id/public/template/backend/morvin/assets/js/datagoe/ResizeSensor.js"></script>
+    <script src="https://spmb.sultengprov.go.id/public/template/backend/morvin/assets/js/datagoe/theia-sticky-sidebar.min.js"></script>
+    <script src="https://spmb.sultengprov.go.id/public/template/backend/morvin/assets/libs/toastr/toastr.js"></script>
+    <script src="https://spmb.sultengprov.go.id/public/template/backend/morvin/assets/libs/toastr/ui-toasts.js"></script>
+    <link href="https://spmb.sultengprov.go.id/public/template/backend/morvin/assets/css/bootstrap-ppdb.css?v1=" rel="stylesheet" type="text/css">
+    <link href="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/bootstrap/css/bootstrap.css?v2=" rel="stylesheet">
+    <link href="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+    <link href="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/css/style.css?v3=" rel="stylesheet">
+    <link href="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/css/dge-spmb.css?v1=" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        .pointer {
+            cursor: pointer;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .toast-success {
+            color: #73b573;
+            /* background-color: #75ba50; */
+            background: rgba(76, 175, 80, 0.8);
+            /* Ganti dengan warna background yang Anda inginkan */
+        }
+
+        /* Mengubah warna teks untuk toastr error */
+        .toast-error {
+            color: #dc3545;
+            /* background-color: #e84545; */
+            background: rgba(255, 99, 71, 0.8);
+        }
+
+        /* Mengubah warna teks untuk toastr info */
+        .toast-info {
+            color: #17a2b8;
+            /* background-color: #7f82ff; */
+            background: rgba(106, 90, 205, 0.8);
+        }
+
+        /* Mengubah warna teks untuk toastr warning */
+        .toast-warning {
+            color: #ffc107;
+            /* background-color: #f2ad24; */
+            background: rgba(255, 165, 0, 0.8);
+        }
+
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 99999;
+            transition: all 500ms ease;
+            -webkit-transition: all 500ms ease;
+        }
+
+        .preloader.out {
+            opacity: 0;
+            visibility: hidden;
+            transition-delay: 1s;
+        }
+
+        .loader {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            -webkit-transform: translate(-50%, -50%);
+            transition: all 500ms ease;
+            -webkit-transition: all 500ms ease;
+            transition-delay: 0.8s;
+        }
+
+        .preloader.out .loader {
+            transform: translate(-50%, -100%);
+            -webkit-transform: translate(-50%, -100%);
+            opacity: 0;
+        }
+
+        .preloader.out .loader:before {
+            border-color: #fff;
+            transition-delay: 0.2s;
+        }
+
+        .loader img {
+            position: relative;
+            transition: all 500ms ease;
+            -webkit-transition: all 500ms ease;
+        }
+
+        .loader:before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            -webkit-transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: #222;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid #fff;
+            border-radius: 50%;
+            -webkit-border-radius: 50%;
+            animation: preloaderAnimation 1s linear infinite;
+            -webkit-animation: preloaderAnimation 1s linear infinite;
+            transition: all 500ms ease;
+            -webkit-transition: all 500ms ease;
+        }
+
+        @keyframes preloaderAnimation {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @-webkit-keyframes preloaderAnimation {
+            0% {
+                -webkit-transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                -webkit-transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        #hero {
+            position: relative;
+        }
+
+        #hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            /* overlay putih transparan */
+            background: rgba(255, 255, 255, 0.15);
+
+            z-index: 1;
+        }
+
+        /* isi tetap di atas */
+        #hero .hero-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .spmb-hero-banner {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spmb-banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            #hero {
+                display: none !important;
+            }
+        }
+    </style>
+    <script>
+        $(document).ready(function() {
+            $(".preloader").fadeOut();
+        })
+    </script>
+
+</head>
+
+<body>
+    <div class="preloader">
+        <div class="loader"><img src="https://spmb.sultengprov.go.id/public/img/konfigurasi/icon/1777193251_747ce0635ea9f5c0a01d.png" alt=""></div>
+    </div>
+    
+        <section id="hero" class="spmb-hero-banner">
+            <img src="https://spmb.sultengprov.go.id/public/img/banner/1777962078_accb93f0bd17ed7dd4c6.jpg"
+                class="spmb-banner-img"
+                alt="Banner SPMB">
+            <div class="hero-container text-center py-5" data-aos="fade-up">
+                <!-- <div class="spmb-form-wrapper"> 
+                <h5>
+                    Sistem Penerimaan Murid Baru                </h5>
+                -->
+            </div>
+
+        </section>
+    
+    <main id="main">
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+
+<center>
+    <a href="" class="p-0"><img src="https://spmb.sultengprov.go.id/public/img/konfigurasi/icon/1777193251_747ce0635ea9f5c0a01d.png" alt=""></a>
+</center>
+<!-- <div class="spmb-form-wrapper"> -->
+<section class="spmb-hero-section">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+
+                <div class="spmb-hero-card">
+
+                    <!-- LOGO -->
+
+
+                    <!-- TITLE -->
+                    <div class="text-center">
+
+                        <h2 class="spmb-title">
+                            Sistem Penerimaan Murid Baru  <br>Dinas Pendidikan Provinsi Sulawesi Tengah                        </h2>
+
+                        <p class="spmb-subtitle">
+                            Tahun Pelajaran
+                            <strong>2026/2027</strong>
+                        </p>
+
+                        <div class="spmb-divider"></div>
+
+                    </div>
+
+                    <!-- SEARCH -->
+                    <div class="row justify-content-center mt-4">
+                        <div class="col-lg-6">
+
+                            <div class="spmb-search-card">
+
+                                <div class="spmb-search-header">
+                                    <i class="bi bi-search-heart"></i>
+                                    Cek Status Pendaftaran
+                                </div>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text border-0 bg-white">
+                                        <i class="bi bi-person-vcard"></i>
+                                    </span>
+
+                                    <input type="text"
+                                        id="no_pendaftaran"
+                                        class="form-control border-0 shadow-none"
+                                        placeholder="Masukkan Nomor Pendaftaran...">
+
+                                    <button class="btn spmb-btn-search" id="btn-cari">
+                                        <i class="bi bi-search"></i>
+                                        Cari
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div id="hasil-pencarian" class="mt-4"></div>
+
+                    <!-- BUTTON -->
+
+                    <!-- BUTTON -->
+                    
+                        <div class="text-center mt-4">
+
+                            <button id="btn-tampilkan-form"
+                                class="btn spmb-btn-daftar">
+
+                                <i class="bi bi-pencil-square me-2"></i>
+                                Isi Formulir Pendaftaran
+
+                            </button>
+
+                        </div>
+
+                        <div class="viewdata"></div>
+
+                    
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- </div> -->
+
+<section id="faq-infografis" class="spmb-faq-section py-3">
+    <div class="container">
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <div class="spmb-section-badge">
+                <i class="bi bi-people-fill"></i>
+                Kuota Pendaftaran
+            </div>
+
+            <h3 class="spmb-section-title">
+                Kuota & Daya Tampung Sekolah
+            </h3>
+
+            <p class="spmb-section-subtitle">
+                Lihat statistik daya tampung keseluruhan per jalur sebelum Anda membuat pilihan pendaftaran.
+            </p>
+
+            <div class="spmb-divider"></div>
+        </div>
+
+        <div class="row g-4">
+            <!-- INFOGRAFIS -->
+            <div class="col-lg-12">
+
+                <div class="spmb-home-card">
+
+                    <p style="text-align: center; margin-bottom: 25px; font-size: 1.1rem;">Berikut adalah rincian Daya Tampung (DT) per sekolah berdasarkan Jalur Pendaftaran yang disahkan oleh Dinas Pendidikan Sulawesi Tengah.</p>
+
+                    <div class="table-responsive">
+                        <table id="datatable-kuota" class="table table-bordered kuota-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" width="10">NO</th>
+                                    <th rowspan="2">Nama Sekolah</th>
+                                    <th rowspan="2" width="90">Total Kelas</th>
+                                    <th rowspan="2" width="90">Total Daya Tampung</th>
+                                    <th class="text-center" colspan="4">Kuota per Jalur (Berdasarkan Persentase)</th>
+                                </tr>
+                                <tr>
+                                    <th width="110">Domisili (35%)</th>
+                                    <th width="110">Prestasi (30%)</th>
+                                    <th width="110">Afirmasi (30%)</th>
+                                    <th width="110">Mutasi (5%)</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+
+                    <div class="alert alert-warning border-0 mt-3 mb-0"
+                        style="background:#fff8e1; color:#8a6d3b; border-radius:12px;">
+                        <div class="d-flex align-items-start gap-2">
+                            <div style="font-size:20px;">
+                                <i class="bi bi-info-circle-fill"></i>
+                            </div>
+                            <div style="font-size:14px; line-height:1.6;">
+                                <strong>Catatan:</strong><br>
+                                Data pada tabel di atas merupakan jumlah peserta yang telah melakukan
+                                <strong>pendaftaran</strong> pada masing-masing jalur dan sekolah tujuan.
+                                <br> Data tersebut <strong>bukan</strong> merupakan hasil seleksi akhir,
+                                kelulusan, maupun jumlah peserta yang diterima.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="spmb-video-section" class="py-4">
+    <div class="container-fluid">
+
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <div class="spmb-section-badge">
+                <i class="bi bi-play-circle"></i>
+                Video SPMB
+            </div>
+
+            <h3 class="spmb-section-title">
+                Video Informasi & Tutorial
+            </h3>
+            <p class="spmb-section-subtitle">
+                Panduan dan informasi penting seputar SPMB
+            </p>
+            <div class="spmb-divider"></div>
+        </div>
+                            <div class="spmb-video-slider-wrap">
+
+                <button class="spmb-video-nav prev">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <div class="spmb-video-slider">
+                                            <div class="spmb-video-item">
+                            <div class="spmb-video-card">
+                                <iframe
+                                    src="https://www.youtube.com/embed/ZO38Xhn6-vM"
+                                    title="Video SPMB"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen>
+                                </iframe>
+
+                            </div>
+
+                        </div>
+                                            <div class="spmb-video-item">
+                            <div class="spmb-video-card">
+                                <iframe
+                                    src="https://www.youtube.com/embed/umAe66jQyZg"
+                                    title="Video SPMB"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen>
+                                </iframe>
+
+                            </div>
+
+                        </div>
+                                            <div class="spmb-video-item">
+                            <div class="spmb-video-card">
+                                <iframe
+                                    src="https://www.youtube.com/embed/urM5rwBz91k"
+                                    title="Video SPMB"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen>
+                                </iframe>
+
+                            </div>
+
+                        </div>
+                                            <div class="spmb-video-item">
+                            <div class="spmb-video-card">
+                                <iframe
+                                    src="https://www.youtube.com/embed/vqvDLIMJMpM"
+                                    title="Video SPMB"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen>
+                                </iframe>
+
+                            </div>
+
+                        </div>
+                                    </div>
+                <button class="spmb-video-nav next">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+            </div>
+</section>
+
+<section id="faq-infografis" class="spmb-faq-section py-3">
+    <div class="container">
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <div class="spmb-section-badge">
+                <i class="bi bi-info-circle"></i>
+                Informasi SPMB
+            </div>
+
+            <h3 class="spmb-section-title">
+                Informasi & Bantuan
+            </h3>
+
+            <p class="spmb-section-subtitle">
+                Pertanyaan umum dan panduan pendaftaran SPMB
+            </p>
+
+            <div class="spmb-divider"></div>
+        </div>
+
+        <div class="row g-4">
+            <!-- INFOGRAFIS -->
+            <div class="col-lg-5">
+
+                <div class="spmb-home-card">
+
+                    <div class="spmb-card-title">
+                        <i class="bi bi-image"></i>
+                        Infografis
+                    </div>
+
+                    
+                        <div class="spmb-slider-wrapper">
+
+                            
+                                <div class="spmb-slide active">
+
+                                    <div class="spmb-infografis-item pointer"
+                                        onclick="lihatinfo('49')">
+
+                                        <img src="https://spmb.sultengprov.go.id/public/img/informasi/infografis/1777452282_3ef9cbbf3d7484bd998e.jpg"
+                                            class="spmb-infografis-img">
+
+                                        <div class="spmb-infografis-overlay">
+
+                                            <div class="spmb-infografis-content">
+
+                                                <span class="spmb-infografis-badge">
+                                                    Infografis
+                                                </span>
+
+                                                <h5>
+                                                    PERSYARATAN BERKAS JALUR DOMISILI                                                </h5>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            
+                                <div class="spmb-slide ">
+
+                                    <div class="spmb-infografis-item pointer"
+                                        onclick="lihatinfo('51')">
+
+                                        <img src="https://spmb.sultengprov.go.id/public/img/informasi/infografis/1777452541_c12aa961416274c78e2b.jpg"
+                                            class="spmb-infografis-img">
+
+                                        <div class="spmb-infografis-overlay">
+
+                                            <div class="spmb-infografis-content">
+
+                                                <span class="spmb-infografis-badge">
+                                                    Infografis
+                                                </span>
+
+                                                <h5>
+                                                    PERSYARATAN BERKAS JALUR MUTASI                                                </h5>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            
+                                <div class="spmb-slide ">
+
+                                    <div class="spmb-infografis-item pointer"
+                                        onclick="lihatinfo('52')">
+
+                                        <img src="https://spmb.sultengprov.go.id/public/img/informasi/infografis/1777453134_e1e420459fa36532193f.jpg"
+                                            class="spmb-infografis-img">
+
+                                        <div class="spmb-infografis-overlay">
+
+                                            <div class="spmb-infografis-content">
+
+                                                <span class="spmb-infografis-badge">
+                                                    Infografis
+                                                </span>
+
+                                                <h5>
+                                                    PERSYARATAN BERKAS JALUR PRESTASI                                                </h5>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            
+                                <div class="spmb-slide ">
+
+                                    <div class="spmb-infografis-item pointer"
+                                        onclick="lihatinfo('50')">
+
+                                        <img src="https://spmb.sultengprov.go.id/public/img/informasi/infografis/1777452329_ea2e1b3e32d54d2d0abf.jpg"
+                                            class="spmb-infografis-img">
+
+                                        <div class="spmb-infografis-overlay">
+
+                                            <div class="spmb-infografis-content">
+
+                                                <span class="spmb-infografis-badge">
+                                                    Infografis
+                                                </span>
+
+                                                <h5>
+                                                    PERSYARATAN BERKAS JALUR AFIRMASI                                                </h5>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            
+                                <div class="spmb-slide ">
+
+                                    <div class="spmb-infografis-item pointer"
+                                        onclick="lihatinfo('48')">
+
+                                        <img src="https://spmb.sultengprov.go.id/public/img/informasi/infografis/1777450307_db3833821322a1a0f1ff.jpg"
+                                            class="spmb-infografis-img">
+
+                                        <div class="spmb-infografis-overlay">
+
+                                            <div class="spmb-infografis-content">
+
+                                                <span class="spmb-infografis-badge">
+                                                    Infografis
+                                                </span>
+
+                                                <h5>
+                                                    TANGGAL PELAKSANAAN                                                </h5>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            
+                            <!-- NAVIGATION -->
+                            <button class="spmb-slide-btn prev">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+
+                            <button class="spmb-slide-btn next">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+
+                        </div>
+
+                    
+                </div>
+
+            </div>
+
+            <!-- FAQ -->
+            <div class="col-lg-7">
+
+                <div class="spmb-faq-card">
+
+                    <div class="spmb-card-title">
+                        <i class="bi bi-question-circle"></i>
+                        Tanya Jawab (FAQ)
+                    </div>
+
+                    <div class="accordion spmb-accordion" id="faqAccordion">
+
+                        
+                            <div class="accordion-item">
+
+                                <h2 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq1">
+
+                                        <span class="faq-text">
+                                            Apa itu SPMB ?                                        </span>
+
+                                    </button>
+
+                                </h2>
+
+                                <div id="faq1"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+
+                                          <p style="text-align: justify; ">SPMB (Sistem Penerimaan Murid Baru) adalah rangkaian proses penerimaan murid baru di jenjang pendidikan formal (SMA/SMK) secara terintegrasi, yang menggantikan sistem PPDB mulai tahun 2025/2026. SPMB bertujuan memeratakan pendidikan dengan fokus pada jalur domisili, prestasi, afirmasi, dan mutasi untuk memetakan daya tampung dan menyetarakan mutu sekolah.</p><p style="text-align: justify; ">Berikut adalah poin-poin penting mengenai SPMB berdasarkan informasi terbaru:</p><p style="text-align: justify; ">Perubahan dari PPDB: SPMB (Sistem Penerimaan Murid Baru) menggantikan sistem PPDB (Penerimaan Peserta Didik Baru), dengan fokus pada pemerataan kualitas sekolah, bukan sekadar seleksi, terutama mulai tahun 2026.</p><p style="text-align: justify; ">Jalur Penerimaan: Umumnya terdiri dari empat jalur utama:</p><p style="text-align: justify; ">Jalur Domisili: Mengutamakan kedekatan tempat tinggal (sebelumnya zonasi).</p><p style="text-align: justify; ">Jalur Prestasi: Untuk siswa berprestasi akademik dan non-akademik (termasuk seni, olahraga, dan kepemimpinan).</p><p style="text-align: justify; ">Jalur Afirmasi: Khusus untuk kelompok rentan/kurang mampu.</p><p style="text-align: justify; ">Jalur Mutasi: Untuk perpindahan domisili orang tua atau guru.</p><p style="text-align: justify; "></p><p style="text-align: justify; ">Tujuan utama: Meningkatkan kualitas layanan, transparansi, dan efisiensi pendaftaran melalui sistem digital, serta memastikan pemerataan pendidikan di seluruh satuan pendidikan</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        
+                            <div class="accordion-item">
+
+                                <h2 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq2">
+
+                                        <span class="faq-text">
+                                            Ketentuan Umum Juknis SPMB ?                                        </span>
+
+                                    </button>
+
+                                </h2>
+
+                                <div id="faq2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+
+                                        <p class="MsoListParagraphCxSpFirst" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:21.3pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-17.45pt;line-height:normal;mso-list:l0 level1 lfo1">I.&nbsp;&nbsp;&nbsp;&nbsp;
+KETENTUAN UMUM</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:39.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level2 lfo1">A.&nbsp;&nbsp;
+Dalam Keputusan ini yang dimaksud dengan
+:</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Provinsi adalah Provinsi Sulawesi Tengah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">2.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Kabupaten/Kota adalah Kabupaten/Kota di
+wilayah Provinsi Sulawesi Tengah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">3.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Dinas Pendidikan adalah Dinas Pendidikan
+Provinsi Sulawesi Tengah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">4.&nbsp;&nbsp;&nbsp;Cabang Dinas Pendidikan adalah Cabang
+Dinas Pendidikan menengah Wilayah Provinsi Sulawesi Tengah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">5.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Peserta didik adalah anggota masyarakat
+yang berusaha mengembangkan potensi diri melalui proses pembelajaran yang
+tersedia pada jalur, jenis, dan jenjang pendidikan tertentu.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">6.&nbsp;&nbsp;&nbsp;Sistem Penerimaan Murid Baru yang
+selanjutnya disingkat SPMB adalah sistem penerimaan murid baru pada Sekolah Menengah
+Atas di Provinsi Sulawesi Tengah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">7.&nbsp;&nbsp;Sekolah Menengah Atas yang selanjutnya
+disingkat SMA adalah Sekolah Menengah Atas Negeri di Provinsi Sulawesi Tengah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">8.&nbsp;&nbsp;Pagu sekolah adalah jumlah rencana
+penerimaan peserta didik pada Satuan Pendidikan.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">9.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sistem dalam jaringan yang selanjutnya
+disebut daring adalah sistem pendaftaran dan seleksi SPMB yang terkoneksi
+melalui jaringan internet.</p><p style="margin: 5pt 0cm 0.0001pt 21.3pt; text-align: justify; text-indent: -17.45pt; line-height: normal;">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</p><p class="MsoListParagraphCxSpLast" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:61.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-22.9pt;line-height:normal;mso-list:l0 level3 lfo1">10.&nbsp;Sistem
+luar jaringan yang selanjutnya disebut luring adalah sistem Sistem Penerimaan
+Murid Baru dan seleksi Sistem Penerimaan Murid Baru secara manual.</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        
+                            <div class="accordion-item">
+
+                                <h2 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq7">
+
+                                        <span class="faq-text">
+                                            Maksud dan Tujuan SPMB ?                                        </span>
+
+                                    </button>
+
+                                </h2>
+
+                                <div id="faq7"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+
+                                        <p class="MsoListParagraphCxSpFirst" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:21.3pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-17.45pt;line-height:normal;mso-list:l1 level1 lfo1">II.&nbsp;&nbsp;&nbsp;&nbsp;MAKSUD DAN TUJUAN</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:21.3pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;line-height:normal">Petunjuk Teknis SPMB ini dimaksudkan
+sebagai ketentuan teknis pelaksanaan SPMB pada Sekolah Menengah Atas Provinsi
+Sulawesi Tengah Tahun Pelajaran 2026/2027, untuk :</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:39.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level2 lfo2">A.&nbsp;Menjamin Sistem Penerimaan Murid Baru
+berjalan secara objektif, akuntabel, transparan, dan tanpa diskriminasi
+sehingga mendorong peningkatan akses layanan pendidikan di Provinsi Sulawesi
+Tengah;</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:39.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level2 lfo2">B.&nbsp;&nbsp;
+Meningkatkan kualitas dan pelayanan
+pendidikan di Provinsi Sulawesi Tengah;</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:39.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level2 lfo2">C.&nbsp;Meningkatkan pemerataan dan perluasan
+akses pendidikan di Provinsi Sulawesi Tengah;</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:39.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level2 lfo2">D.&nbsp;Memberikan
+pelayanan bagi calon peserta didik untuk memasuki sekolah secara terarah dan berkualitas;</p><p>
+
+
+
+
+
+
+
+
+
+
+
+</p><p class="MsoListParagraphCxSpLast" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:39.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level2 lfo2">E.&nbsp;&nbsp;
+Mengatur prosedur operasional
+pendaftaran, seleksi dan pengumuman SPMB.</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        
+                            <div class="accordion-item">
+
+                                <h2 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq8">
+
+                                        <span class="faq-text">
+                                            Persyaratan Umum SPMB ?                                        </span>
+
+                                    </button>
+
+                                </h2>
+
+                                <div id="faq8"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+
+                                          <p class="MsoListParagraphCxSpFirst" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:21.3pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-17.45pt;line-height:normal;mso-list:l3 level1 lfo1">III.&nbsp;&nbsp;PERSYARATAN CALON PESERTA DIDIK</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:41.3pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level1 lfo2">A.&nbsp;&nbsp;
+Persyaratan Umum</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:58.8pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level3 lfo3">1.&nbsp;&nbsp;
+Persyaratan umum bagi calon Murid pada
+kelas 10 (sepuluh) SMA harus memenuhi ketentuan sebagai berikut: </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.0pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l2 level1 lfo4">a.&nbsp;Berusia paling tinggi 21 (dua puluh
+satu) tahun pada tanggal 1 Juli tahun berjalan dan dapat dibuktikan dengan :</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l2 level2 lfo4">1)&nbsp;&nbsp;
+akta kelahiran; atau </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l2 level2 lfo4">2)&nbsp;&nbsp;surat keterangan lahir yang dikeluarkan
+oleh pihak yang berwenang dan legalisasi oleh lurah/kepala desa atau pejabat
+setempat lain yang berwenang sesuai dengan domisili calon murid.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.0pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l2 level1 lfo4">b.&nbsp;Telah menyelesaikan SMP atau bentuk lain
+yang sederajat dan dapat dibuktikan dengan :</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l2 level2 lfo4">1)&nbsp;&nbsp;
+ijazah; atau </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l2 level2 lfo4">2)&nbsp;&nbsp;
+surat keterangan lulus.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:58.8pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level3 lfo3">2.&nbsp;&nbsp;
+Persyaratan usia sebagaimana dimaksud
+dikecualikan untuk calon Murid:</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.0pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level1 lfo5">a.&nbsp;&nbsp;&nbsp;penyandang disabilitas;</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.0pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level1 lfo5">b.&nbsp;&nbsp;
+pada Satuan Pendidikan yang
+menyelenggarakan pendidikan khusus;</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.0pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level1 lfo5">c.&nbsp;&nbsp;&nbsp;pada Satuan Pendidikan yang
+menyelenggarakan pendidikan layanan khusus; dan/atau</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.0pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level1 lfo5">d.&nbsp;Pada Satuan Pendidikan yang berada di
+daerah tertinggal, terdepan, dan terluar.</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        
+                            <div class="accordion-item">
+
+                                <h2 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq9">
+
+                                        <span class="faq-text">
+                                            Persyaratan Khusus SPMB ?                                        </span>
+
+                                    </button>
+
+                                </h2>
+
+                                <div id="faq9"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+
+                                        <p class="MsoListParagraphCxSpFirst" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:41.3pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l5 level1 lfo1">A.&nbsp;&nbsp;
+Persyaratan Khusus</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:58.8pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level1 lfo2">1.&nbsp;&nbsp;
+Khusus Jalur Domisili</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">a.&nbsp;&nbsp;&nbsp;
+Persyaratan khusus bagi calon murid yang
+melakukan pendaftaran pada Jalur Domisili harus memiliki kartu keluarga yang
+diterbitkan paling singkat 1 (satu) tahun sebelum tanggal pendaftaran
+penerimaan murid baru. </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">b.&nbsp;&nbsp;
+Nama orang tua/wali calon murid yang
+tercantum pada kartu keluarga harus sama dengan nama orang tua/wali yang
+tercantum pada rapor/ijazah jenjang sebelumnya, akta kelahiran, dan/atau kartu
+keluarga sebelumnya.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">c.&nbsp;Dalam hal nama orang tua/wali calon murid
+terdapat perbedaan, kartu keluarga terbaru dapat digunakan jika orang tua/wali calon
+murid: </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l3 level1 lfo3">1)&nbsp;&nbsp;
+meninggal dunia; </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l3 level1 lfo3">2)&nbsp;&nbsp;
+bercerai; atau</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l3 level1 lfo3">3)&nbsp;kondisi lain yang ditetapkan oleh
+Pemerintah Daerah, sebelum tanggal penerbitan kartu keluarga terbaru.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">d.&nbsp;&nbsp;Orang tua/wali calon murid yang
+meninggal dunia sebagaimana dimaksud atau bercerai dibuktikan dengan akta
+kematian atau akta cerai yang diterbitkan oleh instansi berwenang.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">e.&nbsp;Dalam hal kartu keluarga tidak dimiliki
+oleh calon murid karena keadaan tertentu, maka dapat diganti dengan surat
+keterangan domisili.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">f.&nbsp;&nbsp;&nbsp;&nbsp;
+Keadaan tertentu sebagaimana dimaksud
+diatas meliputi:</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:94.5pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l15 level1 lfo4">1)&nbsp;&nbsp;
+bencana alam; dan/atau</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:94.5pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l15 level1 lfo4">2)&nbsp;&nbsp;
+bencana sosial.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">g.&nbsp;&nbsp;&nbsp;
+Surat keterangan domisili sebagaimana
+dimaksud pada huruf e diterbitkan oleh pihak yang berwenang dan dilegalisasi
+oleh lurah/kepala desa atau pejabat setempat lain yang berwenang sesuai dengan
+domisili calon murid.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">h.&nbsp;&nbsp;
+Surat keterangan domisili memuat
+keterangan mengenai:</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level3 lfo2">1)&nbsp;calon murid telah berdomisili paling
+singkat 1 (satu) tahun sejak diterbitkannya surat keterangan domisili; dan </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level3 lfo2">2)&nbsp;&nbsp;
+jenis bencana yang dialami.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">i.&nbsp;&nbsp;&nbsp;&nbsp;
+Dalam hal terjadi perubahan data kartu
+keluarga dalam kurun waktu kurang dari 1 (satu) tahun dan bukan karena
+perpindahan domisili, kartu keluarga dimaksud dapat digunakan sebagai dasar
+seleksi Jalur Domisili.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">j.&nbsp;&nbsp;Perubahan data pada kartu keluarga bukan
+karena perpindahan domisili sebagaimana dimaksud diatas dapat berupa: </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:96.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l10 level1 lfo5">1)&nbsp;&nbsp;
+penambahan anggota keluarga, selain
+calon murid; </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:96.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l10 level1 lfo5">2)&nbsp;&nbsp;
+pengurangan anggota keluarga akibat
+meninggal dunia atau pindah; atau </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:96.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l10 level1 lfo5">3)&nbsp;&nbsp;
+kartu keluarga baru akibat hilang atau
+rusak.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">k.&nbsp;Dalam hal terdapat perubahan data pada
+kartu keluarga sebagaimana dimaksud diatas harus disertakan: </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:96.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l9 level1 lfo6">1)&nbsp;&nbsp;
+kartu keluarga yang lama bagi kartu
+keluarga yang mengalami perubahan data atau rusak; atau </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:96.6pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l9 level1 lfo6">2)&nbsp;&nbsp;surat keterangan kehilangan dari
+Kepolisian Negara Republik Indonesia apabila kartu keluarga hilang.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">l.&nbsp;Dinas Pendidikan sesuai dengan
+kewenangan berkoordinasi dengan Dinas Dukcapil dalam melakukan verifikasi dan
+validasi data dalam kartu keluarga calon murid.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:58.8pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level1 lfo2">2.&nbsp;&nbsp; Khusus
+Jalur Afirmasi</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.4pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">a.&nbsp;&nbsp;Persyaratan khusus pada Jalur Afirmasi bagi
+calon murid yang berasal dari keluarga ekonomi tidak mampu harus memiliki kartu
+keikutsertaan dalam program penanganan keluarga ekonomi tidak mampu dari
+Pemerintah Pusat dan/atau Pemerintah Daerah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.4pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">b.&nbsp;Persyaratan khusus pada Jalur Afirmasi bagi
+calon murid penyandang disabilitas harus memiliki: </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level1 lfo7">1)&nbsp;kartu penyandang disabilitas yang dikeluarkan
+oleh kementerian yang menyelenggarakan urusan pemerintahan di bidang sosial;
+atau </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l0 level1 lfo7">2)&nbsp;&nbsp;
+surat keterangan dari dokter atau dokter
+spesialis.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.4pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">c.&nbsp;Kartu
+keikutsertaan dalam program penanganan keluarga ekonomi tidak mampu sebagaimana
+dimaksud pada huruf a berdasarkan data terpadu Pemerintah Pusat atau Pemerintah
+Daerah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.4pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level2 lfo2">d.&nbsp;Kartu keikutsertaan dalam program
+penanganan keluarga ekonomi tidak mampu sebagaimana dimaksud pada huruf a tidak
+dapat berupa kartu keikutsertaan program jaminan kesehatan nasional dan/atau surat
+keterangan tidak mampu.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:58.8pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level1 lfo2">3.&nbsp;&nbsp;
+Khusus Jalur Prestasi</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">a.&nbsp;&nbsp;&nbsp;
+Persyaratan khusus bagi calon Murid yang
+melakukan pendaftaran pada Jalur Prestasi harus memiliki prestasi yang telah
+divalidasi oleh Pemerintah Daerah yang melaksanakan SPMB atau dikurasi oleh
+Kementerian.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">b.&nbsp;&nbsp;
+Prestasi sebagaimana dimaksud pada huruf
+a terdiri atas: </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:94.5pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l12 level1 lfo9">1)&nbsp;&nbsp;
+prestasi akademik; dan/atau </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:94.5pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l12 level1 lfo9">2)&nbsp;&nbsp;
+prestasi non akademik.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">c.&nbsp;&nbsp;&nbsp;
+Prestasi akademik sebagaimana dimaksud
+pada huruf a poin 1) dapat berupa: </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l8 level1 lfo10">1)&nbsp;&nbsp;
+nilai rapor pada 5 (lima) semester
+terakhir; </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l8 level1 lfo10">2)&nbsp;&nbsp;
+hasil Tes Kemampuan Akademik (TKA); </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l8 level1 lfo10">3)&nbsp;&nbsp;
+prestasi di bidang sains, teknologi,
+riset, inovasi, dan/atau bidang akademik lainnya.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">d.&nbsp;Prestasi non akademik sebagaimana
+dimaksud pada huruf b poin 2) dapat berupa: </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l2 level1 lfo11">1)&nbsp;prestasi non akademik dapat berupa
+pengalaman kepengurusan sebagai ketua dalam organisasi siswa intra sekolah dan
+organisasi kepanduan yang dibentuk dan diakui oleh satuan pendidikan.
+Organisasi siswa intra sekolah dimaksud tidak terbatas pada OSIS, namun
+mencakup berbagai bentuk organisasi yang bersifat kesiswaan intra (dalam) pada
+satuan pendidikan, baik satuan pendidikan umum maupun satuan pendidikan
+keagamaan seperti: OSIS (Organisasi Siswa Intra Sekolah), Organisasi Siswa
+Intra Madrasah (OSIM), MPK (Majelis Perwakilan Kelas), Badan Eksekutif Siswa,
+dan bentuk organisasi intra lainnya yang resmi dibentuk dan diakui oleh satuan
+pendidikan.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l2 level1 lfo11">2)&nbsp;prestasi di bidang seni, budaya, bahasa,
+olahraga, dan/atau bidang nonakademik lainnya.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">e.&nbsp;&nbsp;Ketentuan kurasi sebagaimana dimaksud
+pada huruf a dikecualikan untuk nilai rapor sebagaimana dimaksud pada huruf c
+poin 1) dan pengalaman kepengurusan sebagai ketua dalam organisasi siswa intra
+sekolah dan organisasi kepanduan di Satuan Pendidikan sebagaimana dimaksud pada
+huruf d poin 1).</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">f.&nbsp;&nbsp;&nbsp;&nbsp;
+Dalam hal prestasi sebagaimana dimaksud
+pada huruf a belum divalidasi oleh Pemerintah Daerah atau dikurasi oleh
+Kementerian, pemangku kepentingan dapat mengajukan usulan kepada:</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l16 level1 lfo12">1)&nbsp;&nbsp;
+Pemerintah Daerah; atau </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l16 level1 lfo12">2)&nbsp;&nbsp;unit kerja di Kementerian yang
+membidangi talenta dan prestasi, sesuai kewenangan paling lambat dilakukan
+bulan April pada tahun berjalan.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">g.&nbsp;&nbsp;&nbsp;
+Pemangku kepentingan sebagaimana
+dimaksud pada huruft f terdiri atas:</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l13 level1 lfo13">1)&nbsp;&nbsp;
+calon murid; </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l13 level1 lfo13">2)&nbsp;&nbsp;
+penyelenggara lomba; </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l13 level1 lfo13">3)&nbsp;&nbsp;
+Satuan Pendidikan penyelenggara SPMB;
+dan</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.2pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l13 level1 lfo13">4)&nbsp;&nbsp;
+pihak lain yang berkepentingan.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">h.&nbsp;&nbsp;
+Selain menggunakan prestasi sebagaimana
+dimaksud pada huruf b, Pemerintah Daerah dapat menambahkan hasil tes terstandar
+yang diselenggarakan oleh Pemerintah atau Pemerintah Daerah.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:77.7pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l4 level1 lfo8">i.&nbsp;&nbsp;&nbsp;&nbsp;
+Prestasi sebagaimana dimaksud dibuktikan
+dengan :</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:94.5pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l14 level1 lfo14">1)&nbsp;&nbsp;rapor yang disertai dengan surat
+keterangan peringkat nilai rapor Murid dari Satuan Pendidikan asal; </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:94.5pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l14 level1 lfo14">2)&nbsp;&nbsp;
+sertifikat/piagam prestasi; </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:94.5pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l14 level1 lfo14">3)&nbsp;&nbsp;
+dokumen penetapan kepengurusan
+organisasi kesiswaan; dan/atau </p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:94.5pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l14 level1 lfo14">4)&nbsp;&nbsp;
+dokumen lain terkait prestasi.</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:58.8pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l1 level1 lfo2">4.&nbsp;&nbsp;
+Khusus Jalur Mutasi</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:78.4pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l6 level1 lfo15">a.&nbsp;Persyaratan khusus pada Jalur Mutasi
+bagi calon murid yang berpindah domisili karena tugas orang tua/wali harus
+memiliki:</p><p class="MsoListParagraphCxSpMiddle" style="margin-top:5.0pt;margin-right:0cm;
+margin-bottom:0cm;margin-left:95.9pt;margin-bottom:.0001pt;mso-add-space:auto;
+text-align:justify;text-indent:-18.0pt;line-height:normal;mso-list:l7 level1 lfo16">1)&nbsp;surat penugasan dari instansi, lembaga,
+atau perusahaan yang mempekerjakan orang tua/wali; dan </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        
+                            <div class="accordion-item">
+
+                                <h2 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq11">
+
+                                        <span class="faq-text">
+                                            Apakah Bisa Kita Daftar tidak sesuai dengan Jadwal?                                        </span>
+
+                                    </button>
+
+                                </h2>
+
+                                <div id="faq11"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+
+                                          <p><b>Tidak bisa</b>, karena Pendaftaran SMA/SMK Negeri Se-Sulteng Dilakukan Serentak sesuai dengan jadwal yang sudah ditentukan.</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VIDEO SECTION -->
+
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- end page content -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const slider = document.querySelector('.spmb-video-slider');
+        const items = document.querySelectorAll('.spmb-video-item');
+        const nextBtn = document.querySelector('.spmb-video-nav.next');
+        const prevBtn = document.querySelector('.spmb-video-nav.prev');
+        let currentIndex = 0;
+
+        function getVisibleItems() {
+            if (window.innerWidth <= 768) {
+                return 1;
+            }
+            if (window.innerWidth <= 992) {
+                return 2;
+            }
+            return 3;
+        }
+
+        function updateSlider() {
+            const visibleItems = getVisibleItems();
+            const itemWidth = items[0].offsetWidth + 20;
+            slider.style.transform =
+                `translateX(-${currentIndex * itemWidth}px)`;
+        }
+
+        nextBtn.addEventListener('click', function() {
+            const visibleItems = getVisibleItems();
+            if (currentIndex < items.length - visibleItems) {
+                currentIndex++;
+                updateSlider();
+            }
+
+        });
+
+        prevBtn.addEventListener('click', function() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlider();
+            }
+        });
+
+        window.addEventListener('resize', updateSlider);
+
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const slides = document.querySelectorAll(".spmb-slide");
+        const nextBtn = document.querySelector(".spmb-slide-btn.next");
+        const prevBtn = document.querySelector(".spmb-slide-btn.prev");
+
+        let current = 0;
+
+        function showSlide(index) {
+
+            slides.forEach(slide => {
+                slide.classList.remove("active");
+            });
+
+            slides[index].classList.add("active");
+        }
+
+        function nextSlide() {
+            current = (current + 1) % slides.length;
+            showSlide(current);
+        }
+
+        function prevSlide() {
+            current = (current - 1 + slides.length) % slides.length;
+            showSlide(current);
+        }
+
+        nextBtn.addEventListener("click", nextSlide);
+        prevBtn.addEventListener("click", prevSlide);
+
+        // AUTO SLIDE
+        setInterval(nextSlide, 4000);
+
+    });
+</script>
+
+<script>
+    $(document).on('click', '#btn-cari', function() {
+        let no = $('#no_pendaftaran').val();
+
+        if (no === '') {
+            Swal.fire('Oops!', 'Nomor pendaftaran wajib diisi', 'warning');
+            return;
+        }
+
+        $.ajax({
+            url: "https://spmb.sultengprov.go.id/cari",
+            type: "POST",
+            data: {
+                no_pendaftaran: no
+            },
+            dataType: "json",
+            beforeSend: function() {
+                $('#hasil-pencarian').html(`
+                <div class="text-center text-muted">
+                    <div class="spinner-border text-primary"></div>
+                    <p class="mt-2">Mencari data...</p>
+                </div>
+            `);
+            },
+            success: function(response) {
+
+                if (response.status == 'ok') {
+
+                    let s = getStatus(response.data);
+
+                    // 🔥 SEMBUNYIKAN SEARCH CARD
+                    $('#search-card').slideUp(300);
+
+                    // ICON STATUS
+                    let icon = '';
+                    if (s.label === 'LULUS') icon = 'bi-check-circle-fill';
+                    if (s.label === 'DITOLAK') icon = 'bi-x-circle-fill';
+                    if (s.label === 'PROSES') icon = 'bi-clock';
+                    if (s.label === 'DIKEMBALIKAN') icon = 'bi-arrow-repeat';
+
+                    let tombolUpload = '';
+                    if (s.label === 'DIKEMBALIKAN') {
+                        tombolUpload = `
+                            <hr>
+
+                            <div class="text-start mt-3">
+
+                                <div class="alert alert-warning text-center">
+                                    Silakan verifikasi data untuk upload ulang berkas
+                                </div>
+
+                               <div class="row g-2 align-items-end">
+
+                                    <div class="col-md-3">
+                                        <input type="text" id="cek_nisn" class="form-control" placeholder="NISN">
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <input type="text" id="cek_nik" class="form-control" placeholder="NIK">
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <input type="text" id="cek_wa" class="form-control" placeholder="No WA">
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <button class="btn btn-primary w-100" id="btn-validasi-berkas" data-id="${response.data.id}">
+                                            Verifikasi
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                                <div id="form-upload-ulang" class="mt-3"></div>
+
+                            </div>
+                            `;
+                    }
+
+                    let alertBox = '';
+
+                    if (s.label === 'DITOLAK') {
+                        alertBox = `
+                        <div class="alert alert-dark mt-3">
+                            <i class="bi bi-x-circle"></i><br>
+                            Maaf, Anda tidak lulus seleksi.
+                        </div>
+                    `;
+                    }
+
+                    if (s.label === 'LULUS') {
+                        alertBox = `
+                        <div class="alert alert-success mt-3">
+                            <i class="bi bi-check-circle"></i><br>
+                            Selamat! Anda dinyatakan lulus 🎉
+                        </div>
+                    `;
+                    }
+
+                    $('#hasil-pencarian').html(`
+                                <div class="card shadow border-0 fade-in">
+                            <div class="card-body text-center">
+
+                                <h5 class="fw-bold mb-0">${response.data.nama}</h5>
+                               <div class="fw-bold fs-5 text-primary">
+                                    ${response.data.no_pendaftaran}
+                                </div>
+
+                                <div class="mt-3">
+                                    <span class="badge bg-${s.warna} px-3 py-2">
+                                        <i class="bi ${icon}"></i> ${s.label}
+                                    </span>
+                                </div>
+
+                                ${alertBox}
+                                ${tombolUpload}
+
+                               <div class="d-flex gap-2 mt-3">
+                                  
+
+                                    <button class="btn btn-outline-secondary flex-fill" id="btn-reset">
+                                        <i class="bi bi-arrow-left"></i> Cari Lagi
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    `);
+
+                } else {
+
+                    $('#hasil-pencarian').html(`
+                    <div class="alert alert-danger text-center">
+                        Data tidak ditemukan
+                    </div>
+                `);
+                }
+            }
+        });
+    });
+
+
+
+    function getStatus(data) {
+
+        // 🔥 PRIORITAS HASIL AKHIR
+        if (data.status_lulus == '1') {
+            return {
+                label: 'LULUS',
+                warna: 'success'
+            };
+        }
+
+        if (data.status_lulus == '2') {
+            return {
+                label: 'DITOLAK',
+                warna: 'dark'
+            };
+        }
+
+        // 🔄 STATUS PROSES
+        if (data.status_daftar == 0) {
+            return {
+                label: 'DATA DAN BERKAS BELUM DIVERIFIKASI',
+                warna: 'secondary'
+            };
+        }
+
+        if (data.status_daftar == 1) {
+            return {
+                label: 'DATA DAN BERKAS PROSES VERIFIKASI',
+                warna: 'warning'
+            };
+        }
+
+        if (data.status_daftar == 2) {
+            return {
+                label: 'DIKEMBALIKAN/ PERBAIKAN BERKAS',
+                warna: 'danger'
+            };
+        }
+
+        if (data.status_daftar == 3) {
+            return {
+                label: 'DATA DAN BERKAS SELESAI DIVERIFIKASI <br> SILAHKAN CEK KEMBALI DITANGGAL PENGUMUMAN HASIL ',
+                warna: 'info'
+            };
+        }
+
+        return {
+            label: 'UNKNOWN',
+            warna: 'secondary'
+        };
+    }
+
+    $(document).on('click', '#btn-reset', function() {
+        $('#search-card').slideDown(300);
+        $('#hasil-pencarian').html('');
+        $('#no_pendaftaran').val('').focus();
+    });
+
+
+    $(document).on('click', '#btn-validasi-berkas', function() {
+
+        let id = $(this).data('id');
+        let nisn = $('#cek_nisn').val();
+        let nik = $('#cek_nik').val();
+        let wa = $('#cek_wa').val();
+
+        if (!nisn || !nik || !wa) {
+            Swal.fire('Oops!', 'Semua field wajib diisi', 'warning');
+            return;
+        }
+
+        $.ajax({
+            url: "https://spmb.sultengprov.go.id/verifikasi/getBerkasPerbaikan",
+            type: "POST",
+            data: {
+                id,
+                nisn,
+                nik,
+                wa
+            },
+            dataType: "json",
+            beforeSend: function() {
+                $('#form-upload-ulang').html(`
+                <div class="text-center">
+                    <div class="spinner-border text-primary"></div>
+                </div>
+            `);
+            },
+            success: function(res) {
+
+                if (res.status === 'ok') {
+
+                    let html = '';
+
+                    $.each(res.data, function(key, val) {
+
+                        let oldPreview = '';
+
+                        if (val.file_lama) {
+
+                            let ext = val.file_lama.split('.').pop().toLowerCase();
+                            let url = "https://spmb.sultengprov.go.id/public/file/dokumen//" + val.file_lama;
+
+                            // 🖼️ IMAGE
+                            if (['jpg', 'jpeg', 'png', 'webp'].includes(ext)) {
+                                oldPreview = `
+                <img src="${url}" class="img-fluid rounded mb-2" style="max-height:150px;">
+            `;
+                            }
+
+                            // 📄 PDF
+                            else if (ext === 'pdf') {
+                                oldPreview = `
+                <iframe src="${url}" style="width:100%; height:150px;" class="mb-2"></iframe>
+            `;
+                            }
+
+                            // 📎 FILE LAIN
+                            else {
+                                oldPreview = `
+                <a href="${url}" target="_blank" class="btn btn-sm btn-outline-secondary mb-2">
+                    Lihat File Lama
+                </a>
+            `;
+                            }
+                        }
+
+                        html += `
+    <div class="card mb-3 border-danger">
+        <div class="card-body text-start">
+
+            <div class="fw-bold text-danger mb-1">
+                ${key.replaceAll('_', ' ').toUpperCase()}
+            </div>
+
+            <div class="small text-muted mb-2">
+                Catatan: ${val.catatan}
+            </div>
+
+            <!-- 🔴 FILE LAMA -->
+                        <div class="mb-2">
+                            <small class="text-muted">File Lama:</small><br>
+                            ${oldPreview}
+                        </div>
+
+                        <!-- 🔄 UPLOAD BARU -->
+                        <input type="file" class="form-control file-perbaikan mb-2" data-key="${key}">
+
+                        <!-- 👀 PREVIEW FILE BARU -->
+                        <div class="preview-baru" id="preview-${key}"></div>
+
+                    </div>
+                </div>
+                `;
+                    });
+
+                    html += `
+                <button class="btn btn-danger w-100 mt-2" id="btn-upload-final" data-id="${id}">
+                    Upload Semua Perbaikan
+                </button>
+                `;
+
+                    $('#form-upload-ulang').html(html);
+
+                } else {
+                    $('#form-upload-ulang').html(`
+                    <div class="alert alert-danger text-center">
+                        Data tidak cocok
+                    </div>
+                `);
+                }
+            }
+        });
+
+    });
+
+    $(document).on('click', '#btn-upload-final', function() {
+
+        let id = $(this).data('id');
+        let formData = new FormData();
+
+        formData.append('id', id);
+
+        $('.file-perbaikan').each(function() {
+            let key = $(this).data('key');
+            let file = this.files[0];
+
+            if (file) {
+                formData.append('files[' + key + ']', file);
+            }
+        });
+
+        $.ajax({
+            url: "https://spmb.sultengprov.go.id/verifikasi/upload_perbaikan_multi",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            beforeSend: function() {
+                Swal.fire({
+                    title: 'Uploading...',
+                    allowOutsideClick: false,
+                    didOpen: () => Swal.showLoading()
+                });
+            },
+            success: function() {
+                Swal.fire('Berhasil!', 'Perbaikan berhasil diupload', 'success');
+
+                setTimeout(() => {
+                    $('#btn-cari').click();
+                }, 300);
+            }
+
+        });
+
+    });
+
+
+    $(document).on('change', '.file-perbaikan', function() {
+
+        let file = this.files[0];
+        let key = $(this).data('key');
+
+        if (!file) return;
+
+        let reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            let ext = file.name.split('.').pop().toLowerCase();
+            let html = '';
+
+            // 🖼️ IMAGE
+            if (['jpg', 'jpeg', 'png', 'webp'].includes(ext)) {
+                html = `<img src="${e.target.result}" class="img-fluid rounded" style="max-height:150px;">`;
+            }
+
+            // 📄 PDF
+            else if (ext === 'pdf') {
+                html = `<iframe src="${e.target.result}" style="width:100%; height:150px;"></iframe>`;
+            } else {
+                html = `<div class="text-success small">File siap diupload</div>`;
+            }
+
+            $('#preview-' + key).html(`
+            <small class="text-muted">Preview Baru:</small><br>
+            ${html}
+        `);
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+
+    $(document).on('click', '.file-perbaikan', function() {
+        this.value = null;
+    });
+
+
+
+    function tampilform() {
+        $.ajax({
+
+            url: "https://spmb.sultengprov.go.id/ppdbunit/getformregis",
+            dataType: "json",
+
+            beforeSend: function() {
+                $('.viewdata').html(`
+                    <div class="text-center py-3">
+                        <div class="spinner-border spinner-grow-sm text-primary" role="status"></div>
+                        <div><i>Load Data...</i></div>
+                    </div>
+                `);
+                // $('.viewdata').html('<span class="spinner-border spinner-grow-sm text-center" role="status" aria-hidden="true"></span> <i>Load Data...</i>');
+            },
+
+            success: function(response) {
+                $('.viewdata').html(response.data);
+
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                Swal.fire({
+                    title: "Maaf gagal load data!",
+                    icon: "error",
+                }).then(function() {
+                    window.location = '';
+                })
+            }
+        });
+    }
+    $('#btn-tampilkan-form').on('click', function() {
+        tampilform();
+        $(this).hide(); // sembunyikan tombol saat diklik
+    });
+    // tampilform();
+</script>
+
+
+    <script>
+        $(document).ready(function() {
+            penawaran();
+        });
+    </script>
+
+<script>
+    $(document).ready(function() {
+
+        $('#datatable-kuota').DataTable({
+            processing: true,
+            serverSide: true,
+            ordering: true,
+            searching: true,
+            responsive: false,
+            autoWidth: false,
+            scrollX: true,
+
+            ajax: {
+                url: "https://spmb.sultengprov.go.id/getKuotaSekolah",
+                type: "POST"
+            },
+
+            columnDefs: [{
+                    targets: [0],
+                    orderable: false,
+                    className: 'text-center'
+                },
+                {
+                    targets: [2, 3, 4, 5, 6, 7],
+                    className: 'text-center'
+                }
+            ],
+
+            pageLength: 10,
+            lengthMenu: [
+                [10, 25, 50, 100],
+                [10, 25, 50, 100]
+            ],
+
+            language: {
+                processing: "Loading...",
+                search: "Cari Sekolah:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                zeroRecords: "Data tidak ditemukan",
+                info: "Menampilkan _START_ - _END_ dari _TOTAL_ sekolah",
+                infoEmpty: "Tidak ada data",
+                paginate: {
+                    first: "Awal",
+                    last: "Akhir",
+                    next: "›",
+                    previous: "‹"
+                }
+            }
+        });
+
+    });
+</script>
+
+    </main>
+    <div class="container-fluid">
+
+        <div class="row mt-3 mb-4 justify-content-center">
+
+            <div class="col-12">
+
+                <div class="spmb-contact-card">
+
+                    <div class="spmb-contact-icon">
+                        <i class="bi bi-whatsapp"></i>
+                    </div>
+
+                    <div class="spmb-contact-content">
+
+                        <span class="spmb-contact-badge">
+                            Bantuan & Pengaduan
+                        </span>
+
+                        <h4>
+                            Mengalami Kendala Saat Pendaftaran?
+                        </h4>
+
+                        <p>
+                            Jika mengalami kesulitan saat proses pendaftaran SPMB,
+                            silakan hubungi admin melalui WhatsApp untuk mendapatkan bantuan.
+                        </p>
+
+                    </div>
+
+                    <div class="spmb-contact-action">
+
+                        <a href="https://wa.me/+6282148331361"
+                            target="_blank"
+                            class="spmb-btn-wa">
+
+                            <i class="bi bi-whatsapp"></i>
+                            Hubungi Admin
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer" style="background-color: #000000;">
+        <!-- <div class="footer-top"> -->
+        <div class="footer-columns p-1" style="background-color: #000080;">
+            <div class="container">
+                <div class="row justify-content-between align-items-center text-center">
+                    <div class="col-md-6 pt-2">
+                        <!-- main menu  
+                                                    <img class="" src="https://spmb.sultengprov.go.id/public/img/konfigurasi/logo/1777193466_66fb545aa77c0823fb38.png" alt="" width="300" />
+                          -->
+                        <hr>
+                        <h4 class="text-white mt-2">Kontak Kami</h4>
+                        <span>
+                            <h6>Bidang Pembinaan SMA <br>Dinas Pendidikan Provinsi Sulawesi Tengah</h6><br>
+                            Jl. Setia Budi No.9, Kel. Besusu Tengah, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94118. <br> No. Telp: +6282148331361 <br> Email : spmbdisdiksultengprov@gmail.com                        </span>
+                        <!-- main menu  
+                          <span class="text-light">
+                              Sistem Penerimaan Murid Baru  <br>Dinas Pendidikan Provinsi Sulawesi Tengah                          </span>
+                          -->
+                        <br> <br> <br>
+                        <h4 class="text-white mt-2">Kunjungi Sosial Media Kami</h4>
+                        <a target="_blank" href="https://www.facebook.com/disdiksulteng" class="text-white mt-2 facebook"><i class="bu bi-facebook"></i> FACEBOOK</a> |
+                        <a target="_blank" href="https://www.instagram.com/spmbsulteng2026/" class="text-white mt-2 instagram"><i class="bu bi-instagram"></i> INSTAGRAM</a> |
+                        <a target="_blank" href="https://www.youtube.com/@disdiksulteng" class="text-white mt-2 linkedin"><i class="bu bi-youtube"></i></i> YOUTUBE</a>
+                    </div>
+
+
+                    <div class="col-md-6 pt-2">
+                        <div class="p-0 mt-2">
+                            <div class="section-title home_section1">
+                                <h4 class="text-white mt-2">Lokasi Dinas</h4>
+                            </div>
+                            <style type="text/css" media="screen">
+                                iframe {
+                                    height: 250px;
+                                    width: 350px;
+                                }
+                            </style>
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3329.6381239497005!2d119.87712!3d-0.894212!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d8bedd6fc8b46ad%3A0x1c4efa99f68b18e8!2sDinas%20Pendidikan%20Provinsi%20Sulawesi%20Tengah!5e1!3m2!1sid!2sid!4v1776958325610!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="footer-columns p-2" style="background-color: #000000;">
+            <div class="copyright">
+                &copy; Copyright <strong><span>Sistem Penerimaan Murid Baru</span></strong>. All Rights Reserved
+            </div>
+            <div class="credits">
+                Dikelolah Oleh : UPTD. BALAI LAYANAN PLATFORM TEKNOLOGI <br>
+                <span class="mb-0">Online: <b>11</b> Orang</span>
+            </div>
+        </div>
+    </footer><!-- End Footer -->
+
+</body>
+
+<div class="viewmodal"></div>
+
+<input type="hidden" name="csrf_tokencmsdatagoe" value="39ecc264c6564913709b375904484a9e" id="csrf_tokencmsdatagoe" />
+
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/aos/aos.js"></script>
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/swiper/swiper-bundle.min.js"></script>
+<!-- <script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/vendor/waypoints/noframework.waypoints.js"></script> -->
+
+<!-- Template Main JS File -->
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/js/main.js"></script>
+
+
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/js/owl/popper.js"></script>
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/js/owl/owl.carousel.min.js"></script>
+<script src="https://spmb.sultengprov.go.id/public/template/frontend/onepage/desktop/assets/js/owl/main.js"></script>
+
+<!-- =======================================================
+      * CMS DATAGOE
+      * Content Management System.
+      *
+      * @author			Vian Taum <viantaum17@gmail.com>
+      * @website		www.datagoe.com
+      * @copyright		(c) 2021 - Datagoe Software
+ ======================================================== -->
+
+<script nonce="${nonce}">
+    // let csrfToken = 'csrf_tokencmsdatagoe';
+    // let csrfHash = '39ecc264c6564913709b375904484a9e';
+    $('.tambahkritik').click(function(e) {
+
+        e.preventDefault();
+
+        $.ajax({
+            url: "https://spmb.sultengprov.go.id/kritiksaran/formkritik",
+            dataType: "json",
+            success: function(response) {
+                $('.viewmodal').html(response.data).show();
+                $('#modalview').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#modalview').modal('show');
+                // $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+                // Swal.fire({
+                //     title: "Maaf gagal load data!",
+                //     icon: "error",
+                //     showConfirmButton: false,
+                //     timer: 3100
+                // }).then(function() {
+                //     window.location = '';
+                // })
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    });
+
+
+    $('.btnlihatpoling').click(function(e) {
+
+        e.preventDefault();
+
+        $.ajax({
+
+            url: "https://spmb.sultengprov.go.id/poling/lihatpoling",
+            dataType: "json",
+
+            success: function(response) {
+                $('.viewmodal').html(response.data).show();
+                $('#modalview').modal({
+                    // backdrop: 'static',
+                    // keyboard: false
+                });
+
+                $('#modalview').modal('show');
+                $('body').removeClass("modal-open");
+                // $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    });
+
+    //view infografis-----------
+    function lihatinfo(id_banner) {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/infografis/formlihatinfo",
+            data: {
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                id_banner: id_banner
+            },
+            dataType: "json",
+
+            success: function(response) {
+                if (response.sukses) {
+
+                    $('.viewmodal').html(response.sukses).show();
+                    $('#modalview').modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                    $('#modalview').modal('show');
+                    $('body').removeClass("modal-open");
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+            },
+
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    }
+
+    //view foto-----------
+    function lihatfoto(foto_id, nama_kategori_foto) {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/foto/formlihatfoto",
+            data: {
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                foto_id: foto_id,
+                nama_kategori_foto: nama_kategori_foto
+            },
+            dataType: "json",
+
+            success: function(response) {
+                if (response.sukses) {
+
+                    $('.viewmodal').html(response.sukses).show();
+                    $('#modalview').modal({
+                        // backdrop: 'static',
+                        // keyboard: false
+                    });
+                    $('#modalview').modal('show');
+                    $('body').removeClass("modal-open");
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    }
+
+    //view agenda-----------
+    function lihatagenda(agenda_id) {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/agenda/formlihatagenda",
+            data: {
+                // [csrfToken]: csrfHash,
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                agenda_id: agenda_id
+            },
+            dataType: "json",
+
+            success: function(response) {
+                if (response.sukses) {
+
+                    $('.viewmodal').html(response.sukses).show();
+                    $('#modalview').modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                    $('#modalview').modal('show');
+                    $('body').removeClass("modal-open");
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    }
+
+    //view layanan-----------
+    function lihatlayanan(informasi_id, jns) {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/layanan/formlihatlayanan",
+            data: {
+                // [csrfToken]: csrfHash,
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                informasi_id: informasi_id,
+                jns: jns,
+
+            },
+            dataType: "json",
+
+            success: function(response) {
+                if (response.sukses) {
+
+                    $('.viewmodal').html(response.sukses).show();
+                    $('#modalview').modal({
+                        backdrop: 'static',
+                        keyboard: false
+
+                    });
+                    $('#modalview').modal('show');
+                    $('body').removeClass("modal-open");
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    }
+
+    function polinglayanan(informasi_id) {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/layanan/formisipolinglayanan",
+            data: {
+                // [csrfToken]: csrfHash,
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                informasi_id: informasi_id
+            },
+            dataType: "json",
+
+            success: function(response) {
+                if (response.sukses) {
+
+                    $('.viewmodal').html(response.sukses).show();
+                    $('#modalview').modal({
+                        backdrop: 'static',
+                        keyboard: false
+
+                    });
+                    $('#modalview').modal('show');
+                    $('body').removeClass("modal-open");
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    }
+
+    //view pengumuman-----------
+    function lihatpengumuman(informasi_id) {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/pengumuman/formlihatpengumuman",
+            data: {
+                // [csrfToken]: csrfHash,
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                informasi_id: informasi_id
+            },
+            dataType: "json",
+
+            success: function(response) {
+                if (response.sukses) {
+
+                    $('.viewmodal').html(response.sukses).show();
+                    $('#modalview').modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                    $('#modalview').modal('show');
+                    $('body').removeClass("modal-open");
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    }
+
+    //bank data
+    function updatehits(bankdata_id) {
+
+        $.ajax({
+            url: "https://spmb.sultengprov.go.id/bankdata/getbankdata",
+            data: {
+                // [csrfToken]: csrfHash,
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                bankdata_id: bankdata_id
+            },
+            dataType: "json",
+            success: function(response) {
+                $('.viewdata').html(response.data);
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+
+        });
+    }
+
+    // Ebook
+
+    function lihatbook(ebook_id, kategoriebook_nama) {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/ebook/formlihat",
+            data: {
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                ebook_id: ebook_id,
+                kategoriebook_nama: kategoriebook_nama,
+            },
+            dataType: "json",
+            success: function(response) {
+                if (response.sukses) {
+                    $('.viewmodal').html(response.sukses).show();
+                    $('#modallihat').modal('show');
+                    $('body').removeClass("modal-open");
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    }
+
+    //ebook data
+    function updatehit(ebook_id) {
+
+        $.ajax({
+            url: "https://spmb.sultengprov.go.id/ebook/getebook",
+            data: {
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                ebook_id: ebook_id
+            },
+            dataType: "json",
+            success: function(response) {
+                $('.viewdata').html(response.data);
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+
+        });
+    }
+
+    //LIKE POSTING BERITA
+    function likeposting(berita_id) {
+
+        $.ajax({
+            url: "https://spmb.sultengprov.go.id/berita/likeposting",
+            data: {
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                berita_id: berita_id
+            },
+            dataType: "json",
+            success: function(response) {
+
+                if (response.sukses) {
+                    Swal.fire({
+                        title: "Sukses!",
+                        text: response.sukses,
+                        icon: "success",
+                        showConfirmButton: false,
+                        timer: 1550
+                    }).then(function() {
+                        // window.location = '';
+                    });
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+
+            },
+
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+
+        });
+    }
+
+    function likepostingvid(video_id) {
+
+        $.ajax({
+            url: "https://spmb.sultengprov.go.id/video/likevideo",
+            data: {
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                video_id: video_id
+            },
+            dataType: "json",
+            success: function(response) {
+
+                if (response.sukses) {
+
+                    Swal.fire({
+                        title: "Sukses!",
+                        text: response.sukses,
+                        icon: "success",
+                        showConfirmButton: false,
+                        timer: 1550
+                    }).then(function() {
+                        // window.location = '';
+                    });
+                }
+
+            },
+
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+
+        });
+    }
+
+    //lihat pegawai
+    function lihatpegawai(pegawai_id) {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/pegawai/formlihat",
+            data: {
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+                pegawai_id: pegawai_id,
+            },
+            dataType: "json",
+            success: function(response) {
+                if (response.sukses) {
+                    $('.viewmodal').html(response.sukses).show();
+                    $('#modallihat').modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                    $('#modallihat').modal('show');
+                    $('body').removeClass("modal-open");
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    }
+
+    function penawaran() {
+
+        $.ajax({
+            type: "post",
+            url: "https://spmb.sultengprov.go.id/home/penawaran22",
+            dataType: "json",
+            data: {
+                csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+            },
+            success: function(response) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+
+                if (response.data) {
+                    $('.viewmodal').html(response.data).show();
+
+                    // tampilkan popup
+                    dgOpenModal();
+                    // $('#modalview').addClass('show');
+                }
+
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+                console.log(xhr.responseText);
+            }
+        });
+
+    }
+    // function penawaran() {
+
+    //     $.ajax({
+    //         type: "post",
+    //         url: "https://spmb.sultengprov.go.id/home/penawaran22",
+    //         dataType: "json",
+    //         data: {
+    //             csrf_tokencmsdatagoe: $('input[name=csrf_tokencmsdatagoe]').val(),
+    //         },
+    //         success: function(response) {
+    //             $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+    //             $('.viewmodal').html(response.data).show();
+
+    //             $('#modalview').modal('show');
+    //             $('body').removeClass("modal-open");
+    //         },
+    //         error: function(xhr, ajaxOptions, thrownerror) {
+    //             $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+    //         }
+    //     });
+
+    // }
+    // poll
+    $('.btnsimpanisipoling').click(function(e) {
+        // alert('da'),
+        e.preventDefault();
+        let form = $('.formtambah')[0];
+        let data = new FormData(form);
+        $.ajax({
+            type: "post",
+            url: 'https://spmb.sultengprov.go.id/poling/ubahpoling',
+            data: data,
+            enctype: 'multipart/form-data',
+            processData: false,
+            contentType: false,
+            cache: false,
+            dataType: "json",
+            beforeSend: function() {
+                $('.btnsimpanisipoling').attr('disable', 'disable');
+                $('.btnsimpanisipoling').html('<span class="spinner-border spinner-grow-sm" role="status" aria-hidden="true"></span> <i>Loading...</i>');
+            },
+            complete: function() {
+                $('.btnsimpanisipoling').removeAttr('disable', 'disable');
+                $('.btnsimpanisipoling').html('Pilih');
+            },
+            success: function(response) {
+                if (response.error) {
+
+                    Swal.fire({
+                        // title: "Maaf..!",
+                        html: `Silahkan pilih salah satu jawaban diatas. `,
+                        icon: "error",
+                        // showConfirmButton: false,
+                        // timer: 3550
+                    });
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+                if (response.gagal) {
+
+                    Swal.fire({
+                        // title: "Maaf..!",
+                        text: response.gagal,
+                        icon: "error",
+                        // showConfirmButton: false,
+                        // timer: 3550
+                    });
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+                if (response.sukses) {
+
+                    Swal.fire({
+                        title: "Sukses!",
+                        text: response.sukses,
+                        icon: "success",
+                        // showConfirmButton: false,
+                        // timer: 3550
+                    }).then(function() {
+                        window.location = 'https://spmb.sultengprov.go.id/';
+                    });
+                }
+
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+
+                $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+            }
+        });
+    });
+
+    $('.btnsimpanisipolingxz').click(function(e) {
+        e.preventDefault();
+
+        let form = $('.formtambah')[0];
+        let data = new FormData(form);
+
+        $.ajax({
+            type: "post",
+            url: 'https://spmb.sultengprov.go.id/poling/ubahpoling',
+            data: data,
+            enctype: 'multipart/form-data',
+            processData: false,
+            contentType: false,
+            cache: false,
+            dataType: "json",
+            beforeSend: function() {
+                $('.btnsimpanisipoling').attr('disabled', true);
+                $('.btnsimpanisipoling').html('<span class="spinner-border spinner-border-sm me-1"></span> Loading...');
+            },
+            complete: function() {
+                $('.btnsimpanisipoling').removeAttr('disabled');
+                $('.btnsimpanisipoling').html('PILIH');
+            },
+            success: function(response) {
+                if (response.error) {
+                    Swal.fire({
+                        html: `Silahkan pilih salah satu jawaban diatas.`,
+                        icon: "error",
+                    });
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+                if (response.gagal) {
+                    Swal.fire({
+                        text: response.gagal,
+                        icon: "error",
+                    });
+                    $('input[name=csrf_tokencmsdatagoe]').val(response.csrf_tokencmsdatagoe);
+                }
+                if (response.sukses) {
+                    Swal.fire({
+                        title: "Sukses!",
+                        text: response.sukses,
+                        icon: "success",
+                    }).then(function() {
+                        window.location = 'https://spmb.sultengprov.go.id/';
+                    });
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownerror) {
+                console.error(xhr.status + "\n" + xhr.responseText + "\n" + thrownerror);
+            }
+        });
+    });
+</script>
+<script>
+    $(function() {
+        var url = window.location.pathname,
+            urlRegExp = new RegExp(url.replace(/\/$/) + "$");
+        $('.navbar a').each(function() {
+            if (urlRegExp.test(this.href.replace(/\/$/, ''))) {
+                $(this).addClass('active');
+            }
+        });
+
+    });
+</script>
+
+
+</html>
